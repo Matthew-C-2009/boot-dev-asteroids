@@ -3,6 +3,7 @@ from constants import *
 from player import *
 from asteroid import *
 from asteroidfield import *
+import sys
 
 
 def main():
@@ -30,6 +31,11 @@ def main():
         
         screen.fill("black")
         updateable_group.update(dt)
+        for hit in asteroid_group:
+            if ship.collision(hit):
+                print("Game over!")
+                sys.exit()
+        
         for object in drawable_group:
             object.draw(screen)        
         
