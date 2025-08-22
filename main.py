@@ -1,6 +1,8 @@
 import pygame     # this allows us to use code from the open-source pygame library throughout this file
 from constants import *
 from player import *
+from asteroid import *
+from asteroidfield import *
 
 
 def main():
@@ -11,9 +13,14 @@ def main():
     
     updateable_group = pygame.sprite.Group()
     drawable_group = pygame.sprite.Group()
+    asteroid_group = pygame.sprite.Group()
 
     Player.containers = (updateable_group, drawable_group)
+    Asteroid.containers = (asteroid_group, updateable_group, drawable_group)
+    AsteroidField.containers = (updateable_group)
+    
     ship = Player((SCREEN_WIDTH /2),(SCREEN_HEIGHT / 2))
+    asteroid_f = AsteroidField()
     dt = 0
 
     while True:
