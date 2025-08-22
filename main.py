@@ -1,18 +1,26 @@
 import pygame     # this allows us to use code from the open-source pygame library throughout this file
 from constants import *
+from player import *
+
 
 def main():
     print("Starting Asteroids!")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
+    ship = Player((SCREEN_WIDTH /2),(SCREEN_HEIGHT / 2))
     dt = 0
+
+
 
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+        
         screen.fill("black")
+        ship.draw(screen)        
+        
         pygame.display.flip()
         dt = clock.tick(60) /1000
 
