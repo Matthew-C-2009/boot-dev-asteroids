@@ -37,6 +37,13 @@ def main():
             if ship.collision(hit):
                 print("Game over!")
                 sys.exit()
+            
+            for shot in shot_group:
+                if hit.collision(shot):
+                    hit.split()
+                    shot.kill()
+
+        
         
         for object in drawable_group:
             object.draw(screen)        
