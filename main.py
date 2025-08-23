@@ -15,10 +15,12 @@ def main():
     updateable_group = pygame.sprite.Group()
     drawable_group = pygame.sprite.Group()
     asteroid_group = pygame.sprite.Group()
+    shot_group = pygame.sprite.Group()
 
     Player.containers = (updateable_group, drawable_group)
     Asteroid.containers = (asteroid_group, updateable_group, drawable_group)
     AsteroidField.containers = (updateable_group)
+    Shot.containers = (shot_group, updateable_group, drawable_group)
     
     ship = Player((SCREEN_WIDTH /2),(SCREEN_HEIGHT / 2))
     asteroid_f = AsteroidField()
